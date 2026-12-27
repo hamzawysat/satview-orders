@@ -122,6 +122,18 @@
         select { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
             background-repeat:no-repeat; background-position:left 14px center; padding-left:38px; }
         select:focus, input:focus, textarea:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(56,189,248,.18); }
+        .area-native-select { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+        .area-picker { position:relative; width:100%; }
+        .area-picker-trigger { width:100%; min-height:51px; padding:13px 14px; border:1px solid #dbe4ef; border-radius:14px; background:#f8fafd; color:#17243b; font-size:1rem; font-weight:600; text-align:right; display:flex; align-items:center; justify-content:space-between; cursor:pointer; }
+        .area-picker-trigger:focus-visible { outline:2px solid #168bff; outline-offset:2px; }
+        .area-picker-chevron { width:9px; height:9px; border-left:2px solid #168bff; border-bottom:2px solid #168bff; transform:rotate(-45deg); margin:0 5px 5px 2px; transition:transform .18s; }
+        .area-picker-trigger[aria-expanded="true"] .area-picker-chevron { transform:rotate(135deg); margin-top:7px; }
+        .area-picker-menu { position:absolute; z-index:20; top:calc(100% + 6px); right:0; left:0; max-height:260px; overflow-y:auto; padding:5px; border:1px solid #dbe4ef; border-radius:14px; background:#fff; box-shadow:0 14px 30px rgba(16,28,53,.16); }
+        .area-picker-menu[hidden] { display:none; }
+        .area-picker-option { width:100%; border:0; border-radius:9px; background:transparent; color:#24344d; padding:10px 11px; display:flex; align-items:center; justify-content:space-between; gap:12px; text-align:right; font:600 .96rem 'Cairo',sans-serif; cursor:pointer; }
+        .area-picker-option:hover, .area-picker-option[aria-selected="true"] { background:#eef6ff; }
+        .area-new-tag { color:#a9b7c8; font-size:.72rem; font-weight:600; opacity:.72; text-shadow:0 0 7px rgba(255,255,255,.95), 0 0 5px rgba(22,139,255,.18); white-space:nowrap; }
+
         textarea { resize:vertical; min-height:72px; }
         .area-note { margin-top:7px; font-size:.85rem; font-weight:700; color:#fbbf24; line-height:1.6; }
         .btn-whatsapp {
@@ -293,8 +305,8 @@
                 </div>
                 <div class="form-group">
                     <label for="area">2. اختر منطقتك *</label>
-                    <select id="area" required>
-                        <option value="" disabled selected>-- اختر المنطقة --</option>
+                    <select id="area" class="area-native-select" aria-hidden="true" tabindex="-1">
+                        <option value="" selected>-- اختر المنطقة --</option>
                         <option value="المعادي">المعادي</option>
                         <option value="البساتين">البساتين</option>
                         <option value="دار السلام">دار السلام</option>
@@ -305,8 +317,15 @@
                         <option value="كورنيش المعادي">كورنيش المعادي</option>
                         <option value="حدائق المعادي">حدائق المعادي</option>
                         <option value="ثكنات المعادي">ثكنات المعادي</option>
-                        <option value="المقطم" style="background:#168bff;color:#ffffff;font-weight:900;">المقطم　🔵 جديد</option>
+                        <option value="المقطم">المقطم</option>
+                        <option value="مدينة نصر">مدينة نصر</option>
                     </select>
+                    <div class="area-picker" id="areaPicker">
+                        <button type="button" class="area-picker-trigger" id="areaPickerTrigger" aria-haspopup="listbox" aria-expanded="false">
+                            <span id="areaPickerValue">-- اختر المنطقة --</span><span class="area-picker-chevron" aria-hidden="true"></span>
+                        </button>
+                        <div class="area-picker-menu" id="areaPickerMenu" role="listbox" aria-label="اختر المنطقة" hidden></div>
+                    </div>
                     <div class="area-note">📍 لو منطقتك مش موجودة في القايمة، يبقى لسه ما بنخدمهاش دلوقتي.</div>
                 </div>
                 <div class="form-group">
@@ -399,6 +418,53 @@
                     limitMessage.style.display = 'none';
                 }
             });
+        });
+
+        // قائمة مناطق مخصصة لإظهار علامة «جديد» بحجم خافت دون التأثير على حجم اسم المنطقة
+        const areaSelect = document.getElementById('area');
+        const areaPicker = document.getElementById('areaPicker');
+        const areaTrigger = document.getElementById('areaPickerTrigger');
+        const areaMenu = document.getElementById('areaPickerMenu');
+        const areaPickerValue = document.getElementById('areaPickerValue');
+        const newAreas = new Set(['المقطم', 'مدينة نصر']);
+
+        Array.from(areaSelect.options).forEach(option => {
+            if (!option.value) return;
+            const item = document.createElement('button');
+            item.type = 'button';
+            item.className = 'area-picker-option';
+            item.setAttribute('role', 'option');
+            item.setAttribute('aria-selected', 'false');
+            const name = document.createElement('span');
+            name.textContent = option.textContent;
+            item.appendChild(name);
+            if (newAreas.has(option.value)) {
+                const tag = document.createElement('span');
+                tag.className = 'area-new-tag';
+                tag.textContent = 'جديد';
+                item.appendChild(tag);
+            }
+            item.addEventListener('click', () => {
+                areaSelect.value = option.value;
+                areaPickerValue.textContent = option.textContent;
+                areaMenu.querySelectorAll('[role="option"]').forEach(el => el.setAttribute('aria-selected', 'false'));
+                item.setAttribute('aria-selected', 'true');
+                areaMenu.hidden = true;
+                areaTrigger.setAttribute('aria-expanded', 'false');
+            });
+            areaMenu.appendChild(item);
+        });
+
+        areaTrigger.addEventListener('click', () => {
+            const isOpen = areaTrigger.getAttribute('aria-expanded') === 'true';
+            areaMenu.hidden = isOpen;
+            areaTrigger.setAttribute('aria-expanded', String(!isOpen));
+        });
+        document.addEventListener('click', event => {
+            if (!areaPicker.contains(event.target)) {
+                areaMenu.hidden = true;
+                areaTrigger.setAttribute('aria-expanded', 'false');
+            }
         });
 
         // إرسال الطلب على واتساب
