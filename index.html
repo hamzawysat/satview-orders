@@ -252,44 +252,76 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "@id": "https://satview-orders.dynv6.net/#organization",
-      "name": "SATVIEW",
-      "alternateName": "حمزاوي سات",
-      "url": "https://satview-orders.dynv6.net/",
-      "logo": "https://satview-orders.dynv6.net/logo.png",
-      "description": "خدمات منزلية متنقلة من ساتڤيو تشمل تركيب وصيانة أطباق الدش وضبط الإشارة وبرمجة وتنزيل القنوات وتركيب وصيانة كاميرات المراقبة وتعليق الشاشات وتغيير ليدات الشاشات في المعادي وزهراء المعادي والبساتين ودار السلام وصقر قريش ودجلة وعرب المعادي وكورنيش المعادي وحدائق المعادي وثكنات المعادي والمقطم ومدينة نصر.",
-      "telephone": [
-        "+201152822262",
-        "+201152822263"
-      ],
-      "contactPoint": [
+      "@graph": [
         {
-          "@type": "ContactPoint",
-          "telephone": "+201152822262",
-          "contactType": "customer service",
-          "availableLanguage": "Arabic"
+          "@type": "Organization",
+          "@id": "https://satview-orders.dynv6.net/#organization",
+          "name": "SATVIEW",
+          "alternateName": "حمزاوي سات",
+          "url": "https://satview-orders.dynv6.net/",
+          "logo": "https://satview-orders.dynv6.net/logo.png",
+          "description": "خدمات منزلية متنقلة من ساتڤيو تشمل تركيب وصيانة أطباق الدش وضبط الإشارة وبرمجة وتنزيل القنوات وتركيب وصيانة كاميرات المراقبة وتعليق الشاشات وتغيير ليدات الشاشات في المعادي وزهراء المعادي والبساتين ودار السلام وصقر قريش ودجلة وعرب المعادي وكورنيش المعادي وحدائق المعادي وثكنات المعادي والمقطم ومدينة نصر.",
+          "telephone": [
+            "+201152822262",
+            "+201152822263"
+          ],
+          "contactPoint": [
+            {
+              "@type": "ContactPoint",
+              "telephone": "+201152822262",
+              "contactType": "customer service",
+              "availableLanguage": "Arabic"
+            },
+            {
+              "@type": "ContactPoint",
+              "telephone": "+201152822263",
+              "contactType": "customer service",
+              "availableLanguage": "Arabic"
+            }
+          ],
+          "areaServed": [
+            "المعادي",
+            "زهراء المعادي",
+            "البساتين",
+            "دار السلام",
+            "صقر قريش",
+            "دجلة",
+            "عرب المعادي",
+            "كورنيش المعادي",
+            "حدائق المعادي",
+            "ثكنات المعادي",
+            "المقطم",
+            "مدينة نصر"
+          ]
         },
         {
-          "@type": "ContactPoint",
-          "telephone": "+201152822263",
-          "contactType": "customer service",
-          "availableLanguage": "Arabic"
+          "@type": "Service",
+          "@id": "https://satview-orders.dynv6.net/#home-services",
+          "name": "خدمات ساتڤيو المنزلية",
+          "serviceType": [
+            "تركيب وصيانة أطباق الدش وضبط الإشارة",
+            "برمجة وتنزيل القنوات",
+            "تركيب وصيانة كاميرات المراقبة",
+            "تعليق الشاشات وتغيير ليدات الشاشات"
+          ],
+          "provider": {
+            "@id": "https://satview-orders.dynv6.net/#organization"
+          },
+          "areaServed": [
+            "المعادي",
+            "زهراء المعادي",
+            "البساتين",
+            "دار السلام",
+            "صقر قريش",
+            "دجلة",
+            "عرب المعادي",
+            "كورنيش المعادي",
+            "حدائق المعادي",
+            "ثكنات المعادي",
+            "المقطم",
+            "مدينة نصر"
+          ]
         }
-      ],
-      "areaServed": [
-        "المعادي",
-        "زهراء المعادي",
-        "البساتين",
-        "دار السلام",
-        "صقر قريش",
-        "دجلة",
-        "عرب المعادي",
-        "كورنيش المعادي",
-        "حدائق المعادي",
-        "ثكنات المعادي",
-        "المقطم",
-        "مدينة نصر"
       ]
     }
     </script>
