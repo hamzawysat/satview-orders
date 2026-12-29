@@ -1,0 +1,37 @@
+/* SATVIEW shared visual identity — matches the home booking page */
+:root{--sv-navy:#101c35;--sv-navy-2:#142b50;--sv-blue:#168bff;--sv-blue-soft:#9ed2ff;--sv-gold:#d9a441;--sv-ink:#17243b;--sv-muted:#52627a;--sv-border:#dbe4ef;--sv-panel:#f8fafd}
+*{box-sizing:border-box}
+html{background:#f5f8fc}
+body{margin:0!important;padding:22px 14px 105px!important;background:#f5f8fc!important;color:var(--sv-ink)!important;font-family:'Cairo',Tahoma,Arial,sans-serif!important;line-height:1.85!important;min-height:100vh}
+.wrap{width:100%;max-width:500px!important;margin:0 auto 24px!important;padding:0 22px 24px!important;background:#fff!important;color:var(--sv-ink)!important;border:1px solid #e3eaf3!important;border-radius:24px!important;overflow:hidden;box-shadow:0 18px 48px rgba(16,28,53,.12)!important}
+.sv-promo-banner{display:block;width:calc(100% + 44px);margin:0 -22px 0;padding:11px 14px;text-align:center;color:#fff8e7;background:linear-gradient(90deg,#10233d,#b88936,#10233d);font-size:.92rem;font-weight:900;line-height:1.6;border-bottom:1px solid rgba(217,164,65,.55)}
+.logo{margin:0 -22px!important;padding:23px 16px 8px!important;text-align:center!important;color:#fff!important;background:radial-gradient(circle at 15% 15%,rgba(22,139,255,.25),transparent 38%),linear-gradient(135deg,#101c35 0%,#142b50 65%,#0d1a31 100%)!important;font-family:'Cairo',sans-serif!important;font-size:29px!important;letter-spacing:2px}
+.logo span{color:#9ed2ff!important}
+.sub,.eyebrow{margin:0 -22px 0!important;padding:0 16px 18px!important;text-align:center!important;color:#f0c66a!important;background:linear-gradient(135deg,#101c35 0%,#142b50 65%,#0d1a31 100%)!important;font-weight:800}
+.site-hero-image{display:block;width:calc(100% + 44px)!important;max-width:none!important;max-height:190px!important;height:auto!important;aspect-ratio:16/9;object-fit:cover;margin:0 -22px 22px!important;border:0!important;border-top:2px solid #d9a441!important;border-bottom:3px solid #d9a441!important;border-radius:0!important;box-shadow:none!important}
+.hero{margin:0 -22px 22px!important;padding:0 22px 22px!important;border:0!important;border-radius:0!important;background:#fff!important;color:var(--sv-ink)!important;box-shadow:none!important}
+.hero .site-hero-image{width:calc(100% + 44px)!important;margin:0 -22px 18px!important}
+.hero .logo{margin:0 -22px!important}
+.hero .eyebrow{margin:0 -22px!important}
+h1{margin:18px 0 14px!important;text-align:center!important;color:var(--sv-ink)!important;font-size:clamp(1.55rem,6vw,2rem)!important;font-weight:900!important;line-height:1.5!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+h2{margin:27px 0 10px!important;padding-bottom:7px;border-bottom:1px solid var(--sv-border);color:#0873d1!important;font-size:1.22rem!important;font-weight:900!important;line-height:1.6!important}
+h3{color:var(--sv-ink)!important;font-weight:900!important}
+p,li{color:var(--sv-muted)!important;font-size:.96rem!important;line-height:1.9!important}
+.card,.areas,.faq,.seo-content{background:var(--sv-panel)!important;color:var(--sv-ink)!important;border:1px solid var(--sv-border)!important;border-radius:16px!important;box-shadow:0 5px 16px rgba(16,28,53,.045)}
+.card{padding:16px!important;margin:13px 0!important}
+.card p,.faq p{color:var(--sv-muted)!important}
+.areas{padding:16px!important}
+.faq{padding:10px 16px!important;margin:12px 0!important}
+.faq h3{color:#0873d1!important;font-size:1.02rem!important}
+.faq summary{color:#0873d1!important;font-weight:900;cursor:pointer}
+.guarantee{background:#fff7e5!important;color:#946512!important;border:1px solid #e8c779!important}
+.btn,.booking-link{display:block!important;width:100%;margin:18px 0!important;padding:13px 15px!important;border:0!important;border-radius:14px!important;background:linear-gradient(180deg,#2ee06f,#16a34a)!important;color:#fff!important;text-align:center!important;text-decoration:none!important;font-size:1rem!important;font-weight:900!important;box-shadow:0 10px 24px rgba(34,197,94,.2)!important}
+.booking-link{background:linear-gradient(135deg,#101c35,#142b50)!important;color:#fff!important;border:1px solid #d9a441!important}
+.ctas{display:grid;grid-template-columns:1fr;gap:10px}
+.ctas .btn{margin:6px 0!important}
+.internal,.links{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0!important}
+.internal a,.links a{display:inline-block;padding:7px 11px;border:1px solid var(--sv-border);border-radius:10px;background:#f8fafd;color:#0873d1!important;font-size:.84rem;font-weight:800;text-decoration:none}
+.footer{margin-top:26px!important;padding:18px 4px 0!important;border-top:1px solid var(--sv-border)!important;color:#64748b!important;text-align:center!important;font-size:.82rem!important}
+.footer strong{color:var(--sv-navy)}
+.cta{right:12px!important;left:12px!important;bottom:10px!important;z-index:50;padding:13px 14px!important;border:1px solid rgba(255,255,255,.45)!important;border-radius:14px!important;background:linear-gradient(180deg,#2ee06f,#16a34a)!important;color:#fff!important;font-family:'Cairo',sans-serif!important;font-size:1rem!important;box-shadow:0 10px 28px rgba(16,28,53,.2)!important}
+@media(max-width:480px){body{padding:12px 8px 95px!important}.wrap{padding:0 15px 18px!important;border-radius:20px!important}.sv-promo-banner{width:calc(100% + 30px);margin:0 -15px;padding:10px 9px;font-size:.85rem}.logo,.sub,.eyebrow,.site-hero-image{margin-left:-15px!important;margin-right:-15px!important}.logo{padding-top:20px!important}.sub,.eyebrow{padding-bottom:15px!important}.site-hero-image{width:calc(100% + 30px)!important;max-height:165px!important}.hero{margin-left:-15px!important;margin-right:-15px!important;padding:0 15px 18px!important}.hero .site-hero-image{width:calc(100% + 30px)!important;margin-left:-15px!important;margin-right:-15px!important}.internal a,.links a{font-size:.8rem}}
