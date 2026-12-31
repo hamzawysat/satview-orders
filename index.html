@@ -266,7 +266,7 @@
       "alternateName": "ساتڤيو",
       "url": "https://satview-orders.dynv6.net/",
       "logo": "https://satview-orders.dynv6.net/favicon.png",
-      "description": "خدمات منزلية متنقلة من ساتڤيو تشمل تركيب وصيانة أطباق الدش وضبط الإشارة وبرمجة وتنزيل القنوات وتركيب وصيانة كاميرات المراقبة وتعليق الشاشات وتغيير ليدات الشاشات في المعادي وزهراء المعادي والبساتين ودار السلام وصقر قريش ودجلة وعرب المعادي وكورنيش المعادي وحدائق المعادي وثكنات المعادي والمقطم ومدينة نصر.",
+      "description": "خدمات منزلية متنقلة من ساتڤيو تشمل تركيب وصيانة أطباق الدش وضبط الإشارة وبرمجة وتنزيل القنوات وتركيب وصيانة كاميرات المراقبة وتعليق الشاشات وتغيير ليدات الشاشات في المعادي وزهراء المعادي والبساتين ودار السلام وصقر قريش ودجلة وعرب المعادي وكورنيش المعادي وحدائق المعادي وثكنات المعادي والمقطم.",
       "telephone": [
         "+201152822262",
         "+201152822263"
@@ -296,8 +296,7 @@
         "كورنيش المعادي",
         "حدائق المعادي",
         "ثكنات المعادي",
-        "المقطم",
-        "مدينة نصر"
+        "المقطم"
       ],
       "parentOrganization": {
         "@type": "Organization",
@@ -328,8 +327,7 @@
         "كورنيش المعادي",
         "حدائق المعادي",
         "ثكنات المعادي",
-        "المقطم",
-        "مدينة نصر"
+        "المقطم"
       ]
     }
   ]
@@ -379,8 +377,7 @@
                         <option value="حدائق المعادي">حدائق المعادي</option>
                         <option value="ثكنات المعادي">ثكنات المعادي</option>
                         <option value="المقطم">المقطم</option>
-                        <option value="مدينة نصر">مدينة نصر</option>
-                    </select>
+                        </select>
                     <div class="area-picker" id="areaPicker">
                         <button type="button" class="area-picker-trigger" id="areaPickerTrigger" aria-haspopup="listbox" aria-expanded="false">
                             <span id="areaPickerValue">-- اختر المنطقة --</span><span class="area-picker-chevron" aria-hidden="true"></span>
@@ -433,14 +430,13 @@
                                     <li><a href="./led-backlight-hadayek-el-maadi.html">ليدات الشاشات في حدائق المعادي</a></li>
                                     <li><a href="./led-backlight-thakanat-el-maadi.html">ليدات الشاشات في ثكنات المعادي</a></li>
                                     <li><a href="./led-backlight-mokattam.html">ليدات الشاشات في المقطم</a></li>
-                                    <li><a href="./led-backlight-nasr-city.html">ليدات الشاشات في مدينة نصر</a></li>
-                        </ul>
+                                    </ul>
                     </div>
                 </details>
                 <details class="seo-accordion">
                     <summary role="heading" aria-level="2">مناطق تغطية ساتڤيو</summary>
                     <div class="seo-accordion-content">
-                        <p>نستقبل طلبات الخدمة من المعادي، زهراء المعادي، البساتين، دار السلام، صقر قريش، دجلة، عرب المعادي، كورنيش المعادي، حدائق المعادي، ثكنات المعادي، المقطم ومدينة نصر. يرجى اختيار المنطقة من قائمة الحجز للتأكد من توفر الخدمة فيها.</p>
+                        <p>نستقبل طلبات الخدمة من المعادي، زهراء المعادي، البساتين، دار السلام، صقر قريش، دجلة، عرب المعادي، كورنيش المعادي، حدائق المعادي، ثكنات المعادي، المقطم. يرجى اختيار المنطقة من قائمة الحجز للتأكد من توفر الخدمة فيها.</p>
                     </div>
                 </details>
                 <details class="seo-accordion">
@@ -502,7 +498,7 @@
         const areaTrigger = document.getElementById('areaPickerTrigger');
         const areaMenu = document.getElementById('areaPickerMenu');
         const areaPickerValue = document.getElementById('areaPickerValue');
-        const newAreas = new Set(['المقطم', 'مدينة نصر']);
+        const newAreas = new Set(['المقطم']);
 
         Array.from(areaSelect.options).forEach(option => {
             if (!option.value) return;
